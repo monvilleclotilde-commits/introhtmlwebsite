@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<hmtl>
+<head>
+    <!--Bootstrap-->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"></script>
+    <!-- Font Import -->
+     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+   <!-- CSS -->
+    <style>
+      /* to be added */
+      .navbar {
+        margin-bottom: 50px;
+        padding-top: 50px;
+        padding-left: 25px;
+      }
+      .sidebar {
+        float: left;        
+        width: 180px;                
+        background-color: #FFFFFF;
+        padding: 15px;
+        border-right: 2px solid #8F735D;
+        height: 100%;
+      }
+      .sidebar ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .sidebar li {
+        margin-bottom: 12px;
+      }
+      .sidebar a {
+        text-decoration: underline;
+        color: #000000;
+        font-weight: 500;
+      }
+      .sidebar a:hover {
+        color:#21828F;
+      }
+      .title {
+        margin:auto;
+        margin-left: 500px;
+      }
+      #review_scores {
+        margin-bottom: -10px;
+        margin-left:135px;
+      }
+      .content {
+        padding-left: 170px;
+        padding-right: 170px;
+      }
+      .subtitles{
+        padding-top: 50px;
+      }
+      #average_bargraph {
+        height: 70%;
+        width:100%;
+        padding-top: 100px;
+        margin:auto;
+      }
+      #perfect_reviews {
+        height: 100%;
+        width: 80%;
+        padding-top: 50px;
+        padding-bottom: 50px;
+        margin:auto;
+      }
+      .text {
+        text-align:justify;
+        line-height:2em;
+      }
+      #subtitle2 {
+        text-align:right;
+      }
+      .perfect_piechart {
+        margin:auto;
+        margin-top:100px;
+        height: 40%;
+        width: 100%;
+      }
+
+      .col-md-6 {
+        border-bottom:5px dashed #8F735D;
+      }
+      #top_review_list {
+        padding-bottom: 10px;
+      }
+      #first_row {
+        border-top: 5px solid #8F735D;
+      }
+       #last_row{
+        border-bottom: 5px solid #8F735D;
+      }
+      #last_text {
+        padding-bottom: 10px;
+      }
+      #sub_button{
+        margin-bottom:50px;
+        margin-left:425px;
+        background-color: #FFFFFF;
+        border-width: 1px;
+      }
+      .navbar-custom {
+      background-color: #FFFFFF;
+      }
+      .navbar-custom .navbar-brand,
+      .navbar-custom .nav-link {
+      color: #000000 ;
+      font-weight: 500;
+      }
+      .navbar-custom .nav-link:hover,
+      .navbar-custom .nav-link:focus {
+      color: #000000 ;
+      text-decoration: none;
+      }
+      #name {
+        margin-left:60px;
+      }
+      .form_input{
+        margin:auto;
+        width:50%;
+      }
+      .form {
+        background-color: #F0F6F7;
+      }
+      .font{
+        font-family:'Roboto';
+      }
+      #newsletter {
+        text-align:center;
+      }
+    </style>
+
+    <title>Reviews Scores</title>
+
+</head>
+<body>
+    <!--horizontal nav bar-->
+     <div class="container">
+        <div class="row">
+            <div class="col-md-12"></div>
+                <nav class="navbar navbar-expand-lg navbar-light navbar-custom">
+                    <a class="navbar-brand" href="#">Apartment Data Hub</a>
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+					  <ul class="navbar-nav mr-auto">
+						<li class="nav-item">
+						  <a class="nav-link font" href="Assignment_2_Hosts.html">Host Data<span class="sr-only">(current)</span></a>
+						</li>
+						<li class="nav-item font">
+						  <a class="nav-link" href="ameneties.html">Amenity Dashboard<span class="sr-only">(current)</span></a>
+						</li>
+                        <li class="nav-item active">
+						  <a class="nav-link font" href="reviews.html">Review Scores<span class="sr-only">(current)</span></a>
+						</li>
+					  </ul>
+					</div>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <!-- sidebar -->
+       <div class="sidebar">
+  <ul>
+    <li><a href="https://www.airbnb.ca/resources/hosting-homes/a/why-reviews-matter-41" target="_blank">Airbnb: Why Reviews Matter</a></li>
+    <li><a href="https://www.smoobu.com/en/guides/airbnb/reviews/" target="_blank">Smoobu: How Airbnb Reviews Work</a></li>
+    <li><a href="https://www.airbnb.ca/a/stays/Italy?gclsrc=aw.ds&&c=.pi0.pk146030084_9117389564&gad_source=1&gad_campaignid=146030084&gbraid=0AAAAADz55LnzrokYnUu5tn4myU6rEvs4x&gclid=CjwKCAiAlMHIBhAcEiwAZhZBUvTHMTk5JDbltNq1E760Qy7uCqyGCz3k3vsw3RzSPSQW3OsL0SCEWRoCZ0AQAvD_BwE" target="_blank">Airbnb: Find Airbnbs in Italy</a></li>
+    <li><a href="https://www.cntraveller.com/gallery/best-airbnbs-in-italy" target="_blank">CN Traveller: Best Airbnbs in Italy</a></li>
+  </ul>
+</div>
+   <br>
+   <!-- content -->
+   <div class="title">
+      <h2 id="review_scores">Review Scores:</h2>
+      <br>
+      <h3 id="title_underline">What They Can Tell Us About the Airbnb</h3>
+    </div>
+    <br>
+    <div class="content">
+    <!-- paragraph 1: whats great about it -->
+      <div class="row">
+			  <div class="col-md-6" id="first_row">
+          <h4 class="subtitles" id="subtitle1">What's So Great About It?</h4>
+          <p class="text">
+            Reviews are a great way for potential renters to know more about a place.
+            For example, the accuracy of the description versus the actual place, the level of
+            communication between the renters and the landlord, or simply just the check-in process
+            of the property. Since renters will probably stay days or weeks at the property,
+            the reviews are a great way to summarize the good and the bad. Moreover, different
+            categories of reviews allows renters to quickly filter out their most important aspect
+            of a location. For example, by comparing all 6 categories of reviews, it seems that location is the highest rated
+            one amongst all the categories.
+          </p>
+
+          <h5 class="subtitles">From highest to lowest average rating:</h5>
+          <ol id="top_review_list">
+            <li class="text">Location; with an average rating of 9.886</li>
+            <li class="text">Check-in; with an average rating of 9.62</li>
+            <li class="text">Communication; with an average rating of 9.616</li>
+            <li class="text">Accuracy; with an average rating of 9.534</li>
+            <li class="text">Cleanliness; with an average rating of 9.427</li>
+            <li class="text">Value; with an average rating of 9.111</li>
+          </ol>
+			  </div>
+			  <div class="col-md-6" id="first_row">
+          <img id="average_bargraph" src="avg_comparison_bargraph.png">
+			  </div>
+		  </div>
+      <!-- paragraph 2: importance of good location -->
+      <div class="row">
+        <div class="col-md-6">
+          <img id="perfect_reviews" src="perfectscores_comparison.png">
+        </div>
+        <div class="col-md-6">
+          <h4 class="subtitles" id="subtitle2">The Importance of a Good Location</h4>
+          <p class="text">
+             Looking more carefully, it seems that the location aspect of the properties are the highlight
+             of many renters, since it is the category that has the highest number of perfect reviews.
+             Out of a 1000 locations' ratings, around 950 of them had perfect ratings for their location.
+             Indeed, the location of the property can be a crucial deciding factor for the renters.
+             What if the house is far from any roads, even though it has a stunning view? Would it be 
+             worth it? 
+          </p>
+        </div>
+      </div>
+      <!-- paragraph 3: where to stay-->
+      <div class="row">
+        <div class="col-4" id="last_row">
+          <h4 class="subtitles" id="subtitle1">Where Should You Stay?</h4>
+          <p class="text">
+            Ideally, people would like to stay in a location where everything is perfect. That is why
+            looking at the "perfect" Airbnbs (AKA 10/10 in every review category) is a great way to
+            filter out the best locations. Out of the 1000 locations in the dataset, only about a quarter
+            of them have a rating of 10 in every category. This means that great locations that satisfy
+            all the needs of the renters are hard to come by, although not too rare for it to significantly 
+            change the property's pricing. 
+          </p>
+          <p class="text" id="last_text">
+            Out of the 259 perfectly rated properties, almost 95% of them are from Italy, which indicates
+            that renters have a strong preference for Italian properties. However, it is important to keep
+            in mind that the dataset only offers data for Airbnb locations that are located either 1. In Italy
+            or 0. Not in Italy.
+          </p>
+        </div>
+        <div class="col-4" id="last_row">
+          <img class="perfect_piechart" src="perfect_total.png">
+        </div>
+        <div class="col-4" id="last_row">
+          <img class="perfect_piechart" id="perfect_italy" src="perfect_italy.png">
+        </div>
+      </div>
+    </div>
+    <br>
+     <!-- form: newsletter -->
+    <div class="form">
+      <br>
+      <h3 id="newsletter">Join our newsletter!</h3>
+      <br>
+      <p id="newsletter">For updates on our website and upcoming data analysis, join our newsletter by filling
+        out the information below.
+      </p>
+      <div class="form_input">
+        <form>
+          <label class=form_label for="name">Your name:</label>
+          <input class=form_input type="text" id="name">
+          <br>
+          <label class=form_label for="email">Your email address:</label>
+          <input class=form_input type="text" id="email">
+          <br>
+          <input class="form_label" type="button" value="Subscribe" id="sub_button">
+        </form>
+      </div>
+    </div>
+</body>
+</hmtl>

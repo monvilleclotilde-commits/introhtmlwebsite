@@ -1,0 +1,295 @@
+<!doctype html>
+<html>
+<head>
+	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+	<style>
+		body {
+      height: 100%;
+      margin: 0;
+      background-color: #FFFFFF;
+      font-family: 'Roboto', sans-serif;
+    }
+
+	.containter {
+		margin-left: 200px;
+	}
+
+  
+ 
+
+    #overview {
+      margin-left: 20px;
+      margin-right: 20px;
+      text-align: center;
+	  color: #000000;
+    }
+
+	.framedsection {
+		max-width: 510px;
+		margin:0 auto;
+		text-align: center;
+	}
+
+	.framedsection2 {
+		max-width: 1000px;
+		margin:0 auto;
+		text-align: center;
+		margin-bottom: 30px;
+	}
+
+	#h2 {
+		color: #000000;
+		padding-top: 30px;
+	}
+
+	#h3 {
+		color: #000000;
+	}
+
+	#h3A {
+		color: #000000;
+		margin-left: 25px;
+	}
+	
+	#p {
+		color: #000000;
+	}
+
+
+	.navbar-custom {
+  	background-color: #FFFFFF; 
+	}
+
+	.navbar-custom .navbar-brand,
+	.navbar-custom .nav-link {
+	color: #000000 ;
+	font-weight: 500;
+	}
+
+	.navbar-custom .nav-link:hover,
+	.navbar-custom .nav-link:focus {
+	color: #000000 ;
+	text-decoration: none; 
+	}
+
+	.footer {           
+    padding: 5px;
+	padding-top:20px;
+	margin-top: 20px;
+	border-top: 5px solid #8F735D;
+	}
+	.form {
+       background-color: #F0F6F7;
+     }
+	.form_input{
+       margin:auto;
+       width:50%;
+     }
+	#name {
+       margin-left:60px;
+     }
+	#sub_button{
+       margin-bottom:50px;
+	   margin-right:100px;
+       background-color: #FFFFFF;
+       border-width: 1px;
+     }
+	 .title {
+		text-align:center;
+	 }
+	 #sub_button{
+        margin-bottom:50px;
+        margin-left:425px;
+        background-color: #FFFFFF;
+        border-width: 1px;
+      }
+	.sidebar {
+	float: left;        
+	width: 180px;                 
+	background-color: #FFFFFF;
+	padding: 15px;
+	border-right: 2px solid #8F735D;
+	height: 100%;
+	}
+
+	.sidebar ul {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	}
+
+	.sidebar li {
+	margin-bottom: 12px;
+	}
+
+	.sidebar a {
+	text-decoration: underline;
+	color: #000000;
+	font-weight: 500;
+	}
+
+	.sidebar a:hover {
+	color:#21828F;
+	}
+
+	  table {
+    border-collapse: collapse;
+    margin: 20px auto;
+    font-size: 16px;
+  	}
+  	th, td {
+    border: 2px solid black;
+    padding: 8px 16px;
+    text-align: center;
+ 	}
+  	th {
+    background-color: #f8f8f8;
+    font-weight: bold;
+  	}
+
+	
+
+	</style> 
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"></script>
+   
+
+<title>The Amenity Dashboard: Data You Can Stay In</title>
+
+</head>
+
+<body>
+
+
+  <div class="sidebar">
+  <ul>
+    <li><a href="https://www.airdna.co/" target="_blank">Short Term Rental Data</a></li>
+    <li><a href="https://www03.cmhc-schl.gc.ca/hmip-pimh/en/TableMapChart/Table?TableId=2.1.15.2&GeographyId=24&GeographyTypeId=2&DisplayAs=Table&GeograghyName=Quebec" target="_blank">Canadian Mortgage and Housing Corporation (CMHC)</a></li>
+    <li><a href="https://butterflymx.com/blog/apartment-amenities/" target="_blank">Top 8 Apartment Amenities Residents Really Want Today</a></li>
+    <li><a href="https://www.vrbo.com/en-ca/?semcid=VRBO-CA.B.GOOGLE.BT-c-EN.GT&semdtl=a118251470012.b1141191206989.g1kwd-13405466.e1c.m1Cj0KCQiAq7HIBhDoARIsAOATDxCG6cCtNmkogCqrhSOGGqcQRlRnybdLE0gGdbqRt8-QtwJUQWjGrrUaAjj5EALw_wcB.r10b0102493cb34fda67f7c0331ec301830c9c1db8ec6bb6441f600e9001694296.c1KZUu8O0kbBJxnFpusfx79w.j19000414.k1.d1624922943276.h1e.i1.l1.n1.o1.p1.q1.s1vrbo.t1.x1.f1.u1.v1.w1&gad_source=1&gad_campaignid=18251470012&gbraid=0AAAAACTxZ9bzC_4oVzPpOuN7j7k2m8DVS&gclid=Cj0KCQiAq7HIBhDoARIsAOATDxCG6cCtNmkogCqrhSOGGqcQRlRnybdLE0gGdbqRt8-QtwJUQWjGrrUaAjj5EALw_wcB" target="_blank">Vrbo Data</a></li>
+  </ul>
+</div>
+
+<div class="container">
+	<div class="header">
+		 <nav class="navbar navbar-expand-lg navbar-light navbar-custom">
+    <div class="container">
+      <a class="navbar-brand" href="#">Apartment Data Hub</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item"><a class="nav-link" href="Assignment_2_Hosts.html">Host Data</a></li>
+          <li class="nav-item active"><a class="nav-link" href="ameneties.html">Amenity Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="reviews.html">Review Scores</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+	</div>
+
+	<div class="section">
+		<h2 id="h2" style="text-align: center;">The Amenity Dashboard: Data You Can Stay In</h2>
+	<h3 id="h3" style="text-align: center;">Overview</h3> 
+		<div class="framedsection2"><p id="overview" style="text-align: center;">The amenities offered by these various rental locations include: WIFI, air conditioning, kitchens, breakfast, wheelchair accessibility, and pets being allowed. With the help of these graphs and information dive deeper into the size of rentals: number of bathroom, bedroom and bed offerings and find the best rental for you. Below you will find a graph that displays what percent of these host rentals offer each respective amenity</p>
+			<div class="text-center">
+				<img class="img-fluid" src="Graph1.png" alt="Prevalence of Amenities in Apartments" width="510" height="300">
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="col-md-6"> 
+				<h3 id="h3A">Deep Dive Into the Data</h3>
+					<div class="framedsection">
+		<p id="p">The graph below displays the percentage of apartments that have 0, 1, 2, 3, 4, 5 or 6 amenities. 
+			This allows data users to make rentals based off of the number of amenity options they are looking for. </p>
+				<div class="text-center">
+					<img class="img-fluid" src="Graph2.png" alt="Number of Amenities in percentage relative to total number of apartements" width="510" height="300">
+					</div>
+				</div>
+			</div>
+			<div class="col-md-6">
+				<h3><br></h3>
+					<div class="framedsection">
+		<p id="p">The chart below displays the number of amenities with the respective number of how many people each rental sleeps. 
+			With this information data users are able to choose their rentals based off of how many people they need it to sleep and what amenities they need.</p>
+				<div class="text-center">
+					<table>
+						<tr>
+							<th>Beds:</th>
+							<th>Wifi</th>
+							<th>AC</th>
+							<th>Pets</th>
+							<th>Kitchen</th>
+							<th>Breakfast</th>
+							<th>Wheelchair</th>
+						</tr>
+						<tr><td>0</td><td>6</td><td>6</td><td>0</td><td>6</td><td>1</td><td>2</td></tr>
+						<tr><td>1</td><td>322</td><td>277</td><td>86</td><td>319</td><td>47</td><td>12</td></tr>
+						<tr><td>2</td><td>357</td><td>309</td><td>79</td><td>357</td><td>36</td><td>26</td></tr>
+						<tr><td>3</td><td>135</td><td>116</td><td>23</td><td>136</td><td>18</td><td>13</td></tr>
+						<tr><td>4</td><td>74</td><td>63</td><td>21</td><td>79</td><td>7</td><td>5</td></tr>
+						<tr><td>5</td><td>42</td><td>38</td><td>11</td><td>45</td><td>7</td><td>5</td></tr>
+						<tr><td>6</td><td>18</td><td>17</td><td>6</td><td>18</td><td>3</td><td>1</td></tr>
+						<tr><td>7</td><td>4</td><td>4</td><td>1</td><td>3</td><td>1</td><td>0</td></tr>
+						<tr><td>8</td><td>2</td><td>2</td><td>1</td><td>2</td><td>1</td><td>0</td></tr>
+						<tr><td>11</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+		<br>
+	<div class="row">
+			<div class="col-md-6">
+					<div class="framedsection">
+		<p id="p">This donut graph shows what percentage of listings are 0, 1 ,2 ,3 ,5 or 5 bedroom. 
+			With this data users are able to decide which apartment rentals best fit their stay needs and how many people they plan on sleeping.</p>
+				<div class="text-center">
+					<img class="img-fluid" src="Graph4.png" alt="Donut Chart Displaying Distribution of Listings by Number of Bedroom (%)" width="510" height="300">
+					</div>
+				</div>
+			</div>
+
+			<div class="col-md-6">
+					<div class="framedsection">
+		<p id="p">This pie chart shows the percentage of listings that have 3, 4, 5, 6, 8, 9, 10, 11, 14, or 17 bathrooms. 
+			This data alllows users searching for apartment rental stays to find an apartement that best fits their needs based off of bathrooms.</p>
+				<div class="text-center"> 
+					<img src="Graph5.png" alt="3-D Pie Chart Displaying Distibution of Listings by Number of Bathrooms (%)" width="510" height="300">
+					</div>
+				</div>
+			</div>
+	</div>
+	</div>
+		<div class="footer">
+	</div>
+	</div>
+
+              <div class="form">
+			<br>
+			<h3 class="title">Join our newsletter!</h3>
+			<br>
+			<p class="title">For updates on our website and upcoming data analysis, join our newsletter by filling
+			out the information below.
+			</p>
+			<div class="form_input">
+			<form>
+				<label class=form_label for="name">Your name:</label>
+				<input class=form_input type="text" id="name">
+				<br>
+				<label class=form_label for="email">Your email address:</label>
+				<input class=form_input type="text" id="email">
+				<br>
+				<input type="button" value="Subscribe" id="sub_button">
+			</form>
+			</div>
+			</div>
+			
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Finding the right host for you</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+    <link href='https://fonts.googleapis.com/css?family=DynaPuff' rel='stylesheet'>
+    <!-- Internal Styling CSS -->
+    <style>
+        body {
+            font: 14px Arial, sans-serif; 
+            margin: 0;
+            background: #F8DDA4;
+            color: #000000; 
+        }
+        .header {
+            padding: 20px;
+            background: #F9A03F; 
+            text-align: center;
+        }
+        .header h1 {
+            font: 60px "DynaPuff";
+            color: #FFFFFF;
+            margin: 0;
+        }
+        .nav {
+            background: #F9A03F;
+            padding: 5px 0;
+            position: relative;
+        }
+        .nav .nav-link {
+            background: #DDF9C1;
+            color: #000000;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            display: block;
+            width: 100%; 
+            margin-bottom: 10px;
+            box-shadow: 2px 5px #000000
+        }
+        .nav .nav-link:hover {
+            background: #DDF9C1;
+        }
+        .nav .nav-item {
+            width: 75%; 
+            padding: 0;
+        }
+        .image {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .food {
+            width: 20%;
+            min-width: 300px;
+            margin-bottom: 10px;
+            position: static;
+        }
+        .food img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        .food-coverpage{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin: 20px 0;
+        }
+        .food-coverpage img{
+            width:200px;
+            height:150px;
+            position: static;
+            object-fit: cover;
+        }
+        .food-categories-container {
+            display: flex;
+            flex-direction: row;
+            gap: 40px;
+            margin-left: 24px
+        }
+        .food-categories {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0
+        }
+        .food-category {
+            background-color:#DDF9C1;
+            width: 475px;
+            height: 43px;
+            align-items: center;
+            justify-content: center;  
+            display: flex;   
+            padding:20px 40px; 
+            font-weight: bold;
+            text-align:center;
+            box-shadow: 2px 5px #000000
+        }
+        .number {
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #DDF9C1;
+            color: #000000;
+            padding: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+        .list-item {
+            display: flex;
+            align-items: center;
+        }
+        .list-item img {
+            width: 50px;
+            height: auto;
+            margin-left: 10px;
+        }
+        .table-container {
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            margin: 0 auto;
+        }
+        table, th, td {
+            border: 1px solid #F9A03F;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            font-size: 18px;
+        }
+        th {
+            background-color: #F9A03F;
+            text-align: center;
+            font-size: 20px;
+        }
+        ol {
+            font-size: 20px;
+        }
+        .sidebar {
+            background: #DDF9C1;
+            color: #000000;
+            padding: 20px;
+            border-radius: 5px;
+            height: 500px;
+            width: 168px;
+            margin-top: 118px;
+        }
+        .sidebar p {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .sidebar ul li {
+            margin-bottom: 15px;
+        }
+        .sidebar ul li a {
+            display: block;
+            text-decoration: none;
+            color: #000dff;
+        }
+        .sidebar ul li a:hover {
+            text-decoration: underline;
+            color:#8000ff;
+        }
+        .footer {
+            background-color: #BC6C25;
+            padding: 20px;
+            text-align: left;
+            color: #FFFFFF;
+            margin-top: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        .footer .dropdown {
+            flex: 0; 
+            margin-top: 50px; 
+        }
+        .footer input[type="submit"],
+        .footer input[type="reset"] {
+            background-color: #BC6C25;
+            color: #FFFFFF;
+        }
+        .footer input[type="submit"]:hover,
+        .footer input[type="reset"]:hover {
+            background-color: #BC6C25;
+        }
+        .form-check {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- Header -->
+        <div class="header">
+            <h1>FOODMANIA</h1>
+        </div>
+
+        <!-- Main Content -->
+        <div class="row no-gutters">
+            <div class="col-md-2 nav d-flex flex-column align-items-center">
+                <div class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </div>
+                <div class="nav-item">
+                    <a href="Western_food.html" class="nav-link">Western Food</a>
+                </div>
+                <div class="nav-item">
+                    <a href="Eastern_food.html" class="nav-link">Eastern Food</a>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="section">
+                    <h2 style = "text-align: center; font-size: 48px; margin-top: 20px;font-family:DynaPuff"><strong>Eastern Food</strong></h2>
+                    <h1 style = "font-size:32px; text-align: center;"><strong>Most Popular Dishes</strong></h1>
+                    <ol>
+                        <li style = "font-family:castoro; font-size: 18px">Butter Chicken</li>
+                        <li style = "font-family:castoro; font-size: 18px">Pad Thai</li>
+                    </ol>
+
+                    <div class="row justify-content-center mt-4">
+                        <!-- Row for #1, #2-->
+                        <div class="col-lg-4 col-md-6 d-flex justify-content-center">
+                            <div class="food">
+                                <div class="number">#1</div>
+                                <img src="Butter-Chicken.jpg">
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 d-flex justify-content-center">
+                            <div class="food">
+                                <div class="number">#2</div>
+                                <img src="pad-thai.jpg">
+                            </div>
+                        </div>
+                    </div>                    
+                    
+                    <!-- Table (awards leaderboard)-->
+                    <div class = "table-container">
+                        <table>
+                            <tr>
+                                <th style = "width: 40%">Dish</th>
+                                <th style = "width: 30%">Ingredients</th>
+                                <th style = "width: 30%">Nutrition/100g</th>
+                            </tr>
+                            <tr>
+                                <td>1. Butter Chicken</td>
+                                <td>
+                                    <ul>
+                                        <li>Chicken</li>
+                                        <li>Oil</li>
+                                        <li>Butter</li>
+                                        <li>Spices</li>
+                                        <li>Tomato Sauce</li>
+                                        <li>Heavy cream</li>
+                                        <li>Cilantro</li>
+                                    </ul>
+                                </td>
+                                <td><b>Calories</b>: 147.6 kcal<br>
+                                    <b>Carbohydrates</b>: 5.2g<br>
+                                    <b>Protein</b>: 11.2g<br>
+                                    <b>Fiber</b>: 0.6g<br>
+                                    <b>Iron</b>: 0.96mg<br>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2. Pad Thai</td>
+                                <td>
+                                    <ul>
+                                        <li>Egg</li>
+                                        <li>Noodle</li>
+                                        <li>Bean sprouts</li>
+                                        <li>Peanuts</li>
+                                        <li>Green onions</li>
+                                        <li>Shrimp</li>
+                                        <li>Oil</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <b>Calories</b>: 45.6 kcal<br>
+                                    <b>Fat</b>: 1.84g<br>
+                                    <b>Protein</b>: 2.8g<br>
+                                    <b>Carbohydrate:</b> 4.36g<br>
+                                    <b>Sugars</b>: 0.96g<br>
+                                    <b>Fiber</b>: 0.6g<br>
+                                    <b>Cholesterol</b>: 7.2mg<br>
+                                    <b>Saturated Fats</b>: 0.88g<br>
+                                    <b>Net-Carbs</b>: 3.76g	<br>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+        <!--Data chart(calories)-->
+            <div class = "butter chicken calorie composition">
+                <h3 style = "text-align: center; font-size: 30px; margin-top: 40px"><strong>Butter Chicken's Calorie Composition</strong></h3>
+                <canvas id="myChart1" style="width:100%;max-width:600px justify-content-center"></canvas>
+                <script>
+                    var xValues = ["Protein", "Carbohydrate", "Total fat", "Sugar"];
+                    var yValues = [11.2, 5.2, 9.2, 1.6];
+                    var barColors = [
+                    "#DDF9C1",
+                    "#FBB95C",
+                    "#E9A781",
+                    "#984040",
+                    ];
+                   
+                    new Chart("myChart1", {
+                      type: "pie",
+                      data: {
+                        labels: xValues,
+                        datasets: [{
+                          backgroundColor: barColors,
+                          data: yValues
+                        }]
+                      },
+                      options: {
+                        title: {
+                          display: true,
+                          text: "Butter Chicken"
+                        }
+                      }
+                    }); 
+                </script>
+            </div>
+            <div class = "pad thai calorie composition">
+                <h3 style = "text-align: center; font-size: 30px; margin-top: 40px"><strong>Pad Thai's Calorie Composition</strong></h3>
+                <canvas id="myChart2" style="width:100%;max-width:600px justify-content-center"></canvas>
+                <script>
+                    var nutrition = ["Protein", "Carbohydrate", "Total fat", "Sugar"];
+                    var number1 = [2.8, 4.36, 2.4, 0.96];
+                    var barColors = [
+                    "#DDF9C1",
+                    "#FBB95C",
+                    "#E9A781",
+                    "#984040",
+                    ];  
+                    new Chart("myChart2", {
+                      type: "pie",
+                      data: {
+                        labels: nutrition,
+                        datasets: [{
+                          backgroundColor: barColors,
+                          data: number1
+                        }]
+                      },
+                      options: {
+                        title: {
+                          display: true,
+                          text: "Pad Thai"
+                        }
+                      }
+                    }); 
+                </script>
+                <div style="margin-bottom: 40px;"></div>
+            </div>
+        </div>
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar">
+                <p>Where to Find The Recipe</p>
+                <ul>
+                    <li><a href="https://www.recipetineats.com/butter-chicken/"><u>Butter Chicken</u></a></li>
+                    <li><a href="https://tastesbetterfromscratch.com/pad-thai/"><u>Pad Thai</u></a></li>                 
+                </ul>
+                <p>Origin of The Recipe</p>
+                <ul>
+                    <li><a href="https://www.nationalgeographic.com/travel/article/what-is-butter-chicken"><u>Butter Chicken</u></a></li>
+                    <li><a href="https://www.smithsonianmag.com/travel/the-surprising-history-of-pad-thai-180984625/"><u>Pad Thai</u></a></li>                 
+                </ul>
+                <p>Fun Facts About The Recipe</p>
+                <ul>
+                    <li><a href="https://www.bombaykitchen.com/the-history-origin-and-unknown-facts-about-butter-chicken/"><u>Butter Chicken</u></a></li>
+                    <li><a href="https://www.richardsonyummythai.com/interesting-facts-about-pad-thai/"><u>Pad Thai</u></a></li>                 
+                </ul>
+            </div> 
+        </div>
+        <!-- Footer -->
+        <div class="footer">
+            <div>
+                <h2>Tell Us Your Favorite Recipe</h2>
+                <form action="#">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Enter Your Name" style="display: inline-block; width: auto">
+                    </div>
+                    <div class = "form-check">
+                        <input type="radio" class = "form-check-input" id="pasta" name="favorite_food">
+                        <label class="form-check-label" for="pasta">Pasta Perfection</label>
+                    </div>
+                    <div class = "form-check">
+                        <input type="radio" class = "form-check-input" id="steak" name="favorite_food">
+                        <label class="form-check-label" for="steak">Red Wine Marbled Steak</label>
+                    </div>
+                    <div class = "form-check">
+                        <input type="radio" class = "form-check-input" id="pad-thai" name="favorite_food">
+                        <label class="form-check-label" for="pad-thai">Pad Thai</label>
+                    </div>
+                    <div class = "form-check">
+                        <input type="radio" class = "form-check-input" id="Butter-Chicken" name="favorite_food">
+                        <label class="form-check-label" for="Butter-Chicken">Butter Chicken</label>
+                    </div>
+
+                    <div class = "form-check">
+                        <input type="radio" class = "form-check-input" id="other" name="favorite_food">
+                        <label class="form-check-label" for="other">Your suggestion of food</label>
+                        <input type="text" class="form-control" id="other_food" placeholder="Enter your food" style="display: inline-block; width: auto; margin-left:10px">
+                    </div>
+                    <div>
+                        <input type="reset" value="Reset">
+                        <input type="submit" value="Submit">
+                    </div>
+                </form>
+            </div>
+            <!-- Dropdown (resources)-->
+            <div class="dropdown" style="position: absolute; right: 80px;">
+                <a class="dropdown-toggle" href="#" id="resourcesDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="color: #ffffff; font-size: 20px;">
+                    Resources
+                </a>
+                <div class="dropdown-menu" aria-labelledby="resourcesDropdown">
+                    <a class="dropdown-item" href="https://www.recipetineats.com/">recipetineats</a>
+                    <a class="dropdown-item" href="https://tastesbetterfromscratch.com/">Taste Better From Scratch</a>
+                    <a class="dropdown-item" href="https://www.nationalgeographic.com/">National Geographic</a>
+                    <a class="dropdown-item" href="https://www.smithsonianmag.com/">Smithsonian Magazine</a>
+                    <a class="dropdown-item" href="https://www.bombaykitchen.com/">Bombay Kitchen</a>
+                    <a class="dropdown-item" href="https://www.richardsonyummythai.com/">Yummy Thai</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
